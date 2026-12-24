@@ -5,7 +5,7 @@ describe "Groups Controller" do
   fab!(:admin)
   fab!(:group)
 
-  it "should update when updated as an admin" do
+  it "updates when updated as an admin" do
     sign_in(admin)
     put "/admin/groups/#{group.id}/extra_classes", params: { extra_classes: "a|b|c" }
 
@@ -13,7 +13,7 @@ describe "Groups Controller" do
     expect(group.reload.custom_fields["extra_classes"]).to eq("a|b|c")
   end
 
-  it "should error when the class list is too long" do
+  it "errors when the class list is too long" do
     sign_in(admin)
     put "/admin/groups/#{group.id}/extra_classes",
         params: {
@@ -36,7 +36,7 @@ describe "Groups Controller" do
     expect(group.reload.custom_fields["extra_classes"]).to be_nil
   end
 
-  it "should 404 for a normal user" do
+  it "returns 404 for a normal user" do
     sign_in(user)
     put "/admin/groups/#{group.id}/extra_classes", params: { extra_classes: "a|b|c" }
 
