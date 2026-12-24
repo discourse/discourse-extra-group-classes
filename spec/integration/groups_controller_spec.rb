@@ -36,7 +36,7 @@ describe "Groups Controller" do
     expect(group.reload.custom_fields["extra_classes"]).to be_nil
   end
 
-  it "404S for a normal user" do
+  it "returns 404 for a normal user" do
     sign_in(user)
     put "/admin/groups/#{group.id}/extra_classes", params: { extra_classes: "a|b|c" }
 
